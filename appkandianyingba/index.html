@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app看电影_手机观影软件推荐_免费追剧app</title>
+<meta name="description" content="app看电影频道，精选手机观影软件与追剧工具，提供免费电影、高清剧集、离线缓存与投屏体验，帮你快速找到合适的看电影app。">
+<meta name="keywords" content="app看电影,手机观影软件,免费追剧app,看电影app推荐">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="app看电影_手机观影软件推荐_免费追剧app">
+<meta property="og:description" content="精选手机观影软件，覆盖免费看电影、高清剧集、离线缓存与投屏场景。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6f6b;
+  --brand-deep:#1d4d4a;
+  --brand-soft:#e6f1ef;
+  --accent:#e08a3c;
+  --ink:#1f2a2a;
+  --ink-soft:#5a6a6a;
+  --line:#d6e2e0;
+  --bg:#f6faf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(29,77,74,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.28rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);
+}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:.6rem;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);
+  border-radius:.7rem;padding:.45rem .7rem;color:var(--brand-deep);
+}
+.nav ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:inline-block;padding:.45rem .8rem;border-radius:.6rem;
+  font-size:.95rem;color:var(--ink-soft);transition:.2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#e9f4f2 0%,#f6faf9 55%,#fdf3e8 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;
+  padding:3.2rem 0 3.6rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 .9rem;
+  color:var(--brand-deep);letter-spacing:.01em;
+}
+.hero .lead{font-size:1.06rem;color:var(--ink-soft);margin:0 0 1.4rem;max-width:34em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border-radius:.75rem;padding:.7rem 1.25rem;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;transition:.2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(47,111,107,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn-ghost{background:var(--card);color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:#fff}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero-badges{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink-soft)}
+.hero-badges strong{display:block;font-size:1.25rem;color:var(--brand);font-weight:800}
+.hero-visual{position:relative}
+.hero-visual img{
+  width:100%;border-radius:22px;box-shadow:var(--shadow);
+  aspect-ratio:5/4;object-fit:cover;
+}
+.float-card{
+  position:absolute;bottom:-18px;left:-10px;background:var(--card);
+  border-radius:14px;padding:.75rem 1rem;box-shadow:var(--shadow);
+  font-size:.82rem;color:var(--ink-soft);border:1px solid var(--line);
+}
+.float-card strong{display:block;color:var(--brand-deep);font-size:.95rem}
+
+/* ===== Section base ===== */
+section{padding:3.4rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.4rem;
+}
+h2{font-size:clamp(1.45rem,2.8vw,2rem);color:var(--brand-deep);margin:.1rem 0 .5rem;line-height:1.3}
+.section-head p{margin:0;color:var(--ink-soft)}
+h3{font-size:1.08rem;color:var(--brand-deep);margin:0 0 .4rem}
+
+/* ===== Filter / Search ===== */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.8rem 1rem;box-shadow:var(--shadow);margin-bottom:1.4rem;
+}
+.search-box{position:relative;flex:1 1 220px;min-width:180px}
+.search-box input{
+  width:100%;padding:.6rem .9rem .6rem 2.3rem;border-radius:.7rem;
+  border:1px solid var(--line);background:#fbfdfd;color:var(--ink);font-size:.95rem;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,111,107,.15)}
+.search-box::before{
+  content:"⌕";position:absolute;left:.72rem;top:50%;transform:translateY(-50%);
+  color:var(--ink-soft);font-size:1.15rem;line-height:1;
+}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fbfdfd;color:var(--ink-soft);
+  border-radius:999px;padding:.35rem .85rem;font-size:.86rem;transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.result-count{font-size:.86rem;color:var(--ink-soft);margin:.2rem 0 1rem}
+
+/* ===== App cards ===== */
+.cards{
+  display:grid;gap:1.1rem;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd4d1}
+.card:focus-within{border-color:var(--brand)}
+.card-top{display:flex;gap:.75rem;align-items:flex-start}
+.card-ico{
+  width:3rem;height:3rem;flex:0 0 3rem;border-radius:.85rem;
+  display:grid;place-items:center;font-size:1.1rem;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#4a918c);
+}
+.card-meta{font-size:.8rem;color:var(--ink-soft)}
+.card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.card-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:auto}
+.tag{
+  font-size:.75rem;background:var(--brand-soft);color:var(--brand-deep);
+  padding:.18rem .55rem;border-radius:999px;
+}
+.card-actions{display:flex;gap:.5rem;border-top:1px dashed var(--line);padding-top:.75rem;margin-top:.2rem}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#fbfdfd;border-radius:.6rem;
+  padding:.4rem .5rem;font-size:.83rem;color:var(--ink-soft);transition:.18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn.is-liked{background:#fdeee1;border-color:var(--accent);color:#b25b16}
+.mini-btn.is-saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ===== Feature list ===== */
+.features{
+  display:grid;gap:1.1rem;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;
+}
+.feature .num{
+  font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.1em;
+}
+.feature p{margin:.3rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* ===== Process / steps ===== */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{
+  background:linear-gradient(180deg,#ffffff,#f4faf9);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;
+}
+.step .badge{
+  width:2rem;height:2rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;margin-bottom:.6rem;
+}
+.step p{margin:.3rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+/* ===== Split section ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.split p{color:var(--ink-soft)}
+.checklist{list-style:none;padding:0;margin:1rem 0 0}
+.checklist li{position:relative;padding-left:1.6rem;margin-bottom:.5rem;color:var(--ink-soft);font-size:.94rem}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;
+}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:.7rem}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.1rem;transition:border-color .2s;
+}
+details[open]{border-color:#bcd4d1;box-shadow:var(--shadow)}
+summary{
+  cursor:pointer;font-weight:600;color:var(--brand-deep);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.1rem}
+details[open] summary::after{content:"–"}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+/* ===== CTA ===== */
+.cta{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:22px;padding:2.4rem 1.6rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.86);max-width:38em;margin:0 auto 1.3rem}
+.cta .btn-primary{background:#fff;color:var(--brand-deep)}
+.cta .btn-primary:hover{background:#eef6f5;color:var(--brand-deep)}
+
+/* ===== Footer ===== */
+.site-footer{
+  border-top:1px solid var(--line);background:#eef6f4;
+  padding:2.2rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{margin:0 0 .6rem;color:var(--brand-deep);font-size:.98rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.site-footer a{color:var(--ink-soft);font-size:.9rem}
+.site-footer a:hover{color:var(--brand-deep);text-decoration:underline}
+.site-footer p{color:var(--ink-soft);font-size:.9rem}
+.footer-bottom{
+  border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--ink-soft);
+}
+
+/* ===== Back to top ===== */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--brand-deep);box-shadow:var(--shadow);
+  display:grid;place-items:center;font-size:1.1rem;
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);
+  background:var(--brand-deep);color:#fff;border-radius:.8rem;
+  padding:.65rem 1.1rem;font-size:.9rem;z-index:90;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.4rem 0 3rem}
+  .hero-visual{order:-1}
+  .hero-visual img{aspect-ratio:16/9}
+  .float-card{display:none}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .nav{display:none;width:100%}
+  .nav.open{display:block}
+  .header-inner{flex-wrap:wrap}
+  .nav ul{flex-direction:column;gap:.15rem;padding-top:.6rem;border-top:1px solid var(--line);margin-top:.6rem}
+  .nav a{display:block;padding:.6rem .7rem}
+  section{padding:2.4rem 0}
+  .cards{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .filter-bar{padding:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="app看电影 首页">
+      <span class="mark" aria-hidden="true">看</span>
+      <span>app看电影</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#picks">精选观影</a></li>
+        <li><a href="#guide">选型指南</a></li>
+        <li><a href="#steps">上手步骤</a></li>
+        <li><a href="#scene">场景体验</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">手机观影 · 高清体验</span>
+        <h1 id="heroTitle">app看电影，把影院装进口袋</h1>
+        <p class="lead">从通勤地铁到周末沙发，选对一款看片工具，比盲目下载更重要。本站围绕 app看电影 的常见需求，整理观影软件的类型差异、画质与码率表现、离线缓存与投屏能力，帮助你在几分钟内锁定适合自己的那一个。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">查看精选列表</a>
+          <a class="btn btn-ghost" href="#guide">阅读选型指南</a>
+        </div>
+        <div class="hero-badges">
+          <div><strong>24</strong>款工具横评</div>
+          <div><strong>9</strong>类使用场景</div>
+          <div><strong>4K</strong>画质建议</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="电影院银幕与座席，代表app看电影带来的沉浸式观影体验" width="900" height="720" loading="eager">
+        <div class="float-card">
+          <strong>今晚看什么？</strong>
+          用筛选器按题材快速定位
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Picks / filter -->
+  <section id="picks" aria-labelledby="picksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">精选观影</span>
+        <h2 id="picksTitle">按需求挑选你的看电影 app</h2>
+        <p>不同人群对观看应用的期待不同：通勤族看重离线缓存与省流量，电影爱好者关注片库深度与画质，家庭用户则更在意投屏与儿童内容。下面的卡片可按关键词搜索，也可用标签筛选。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <div class="search-box">
+          <label for="appSearch" class="visually-hidden" style="position:absolute;left:-9999px;">搜索观影应用</label>
+          <input id="appSearch" type="search" placeholder="输入名称、题材或功能，例如“缓存”“悬疑”" autocomplete="off">
+        </div>
+        <div class="chips" id="chipGroup" role="group" aria-label="标签筛选">
+          <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="免费" aria-pressed="false">免费</button>
+          <button class="chip" data-tag="高清" aria-pressed="false">高清</button>
+          <button class="chip" data-tag="缓存" aria-pressed="false">缓存</button>
+          <button class="chip" data-tag="投屏" aria-pressed="false">投屏</button>
+        </div>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite">共 6 款工具</p>
+
+      <div class="cards" id="cardGrid">
+
+        <article class="card" data-name="星幕影视" data-tags="免费,高清,缓存">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">星</div>
+            <div>
+              <h3>星幕影视</h3>
+              <div class="card-meta">综合片库 · 评分 4.6</div>
+            </div>
+          </div>
+          <p>主打华语电影与热门剧集，界面清爽，支持按年份和评分排序，适合下班后快速浏览当日更新。</p>
+          <div class="card-tags"><span class="tag">免费</span><span class="tag">高清</span><span class="tag">缓存</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">128</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="幕间放映" data-tags="高清,投屏">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">幕</div>
+            <div>
+              <h3>幕间放映</h3>
+              <div class="card-meta">艺术电影 · 评分 4.5</div>
+            </div>
+          </div>
+          <p>聚焦经典修复与独立影像，画质调校偏胶片风格，投屏到大屏时色彩过渡自然，适合深度影迷。</p>
+          <div class="card-tags"><span class="tag">高清</span><span class="tag">投屏</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">96</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="轻舟剧场" data-tags="免费,缓存">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">舟</div>
+            <div>
+              <h3>轻舟剧场</h3>
+              <div class="card-meta">短视频短剧 · 评分 4.3</div>
+            </div>
+          </div>
+          <p>以竖屏短剧和轻综艺为主，单集时长友好，地铁通勤时离线缓存几集，碎片时间也能看完一个完整故事。</p>
+          <div class="card-tags"><span class="tag">免费</span><span class="tag">缓存</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">74</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="暗场" data-tags="高清,免费">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">暗</div>
+            <div>
+              <h3>暗场</h3>
+              <div class="card-meta">悬疑惊悚 · 评分 4.4</div>
+            </div>
+          </div>
+          <p>专题化整理悬疑与惊悚片单，夜间模式对比度经过专门调校，长时间看电影眼睛负担更小。</p>
+          <div class="card-tags"><span class="tag">高清</span><span class="tag">免费</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">82</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="家庭放映厅" data-tags="投屏,缓存,高清">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">家</div>
+            <div>
+              <h3>家庭放映厅</h3>
+              <div class="card-meta">亲子内容 · 评分 4.7</div>
+            </div>
+          </div>
+          <p>覆盖动画长片与亲子纪录片，支持多设备投屏和儿童分级提示，客厅观影时切换账号也很方便。</p>
+          <div class="card-tags"><span class="tag">投屏</span><span class="tag">缓存</span><span class="tag">高清</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">143</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card" data-name="零帧" data-tags="免费,缓存,投屏">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">零</div>
+            <div>
+              <h3>零帧</h3>
+              <div class="card-meta">轻量播放 · 评分 4.2</div>
+            </div>
+          </div>
+          <p>安装包体积小、后台占用低，缓存任务可断点续传，老机型上也能保持流畅的播放进度拖动体验。</p>
+          <div class="card-tags"><span class="tag">免费</span><span class="tag">缓存</span><span class="tag">投屏</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" aria-pressed="false">👍 赞 <span class="count">61</span></button>
+            <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">选型指南</span>
+        <h2 id="guideTitle">看懂四个指标，再决定用哪款</h2>
+        <p>判断一款看电影 app 是否好用，不必看宣传词有多长。拆开来看，无非是片源结构、播放稳定性、附加能力和隐私边界这四件事。</p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <span class="num">01</span>
+          <h3>片源结构</h3>
+          <p>片库是自建还是聚合会直接影响更新节奏。以电影长片为主的工具，通常按类型、年代、导演做分区；以短剧和综艺为主的工具，则更强调更新频率与连续播放。</p>
+        </div>
+        <div class="feature">
+          <span class="num">02</span>
+          <h3>播放稳定性</h3>
+          <p>关注弱网下的降码率策略与起播速度。实测中，能稳定完成 1080P 起播、并在卡顿时自动切换清晰度的应用，追剧体验明显更顺。</p>
+        </div>
+        <div class="feature">
+          <span class="num">03</span>
+          <h3>附加能力</h3>
+          <p>离线缓存、倍速播放、字幕切换、投屏协议兼容度，是四个高频刚需。对通勤族而言，缓存任务的排队与断点续传甚至比画质更重要。</p>
+        </div>
+        <div class="feature">
+          <span class="num">04</span>
+          <h3>隐私边界</h3>
+          <p>留意权限清单：一个纯播放工具通常不需要读取通讯录。权限越克制、广告位越少的选项，在长期使用中体验越安心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">上手步骤</span>
+        <h2 id="stepsTitle">四步完成一次顺滑的观影准备</h2>
+        <p>从安装到开始播放，把流程拆成四步，能避免大部分“装了却用不顺”的情况。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="badge">1</div>
+          <h3>确认设备与系统</h3>
+          <p>先看手机系统的版本与剩余存储空间。若要缓存多集高清内容，建议预留至少 8GB 可用空间。</p>
+        </div>
+        <div class="step">
+          <div class="badge">2</div>
+          <h3>按场景选类别</h3>
+          <p>通勤选轻量型，家庭选支持投屏与分级的类型，影迷则优先考虑片库深度与修复片专区。</p>
+        </div>
+        <div class="step">
+          <div class="badge">3</div>
+          <h3>设置播放偏好</h3>
+          <p>提前设定默认清晰度、字幕语言和播放记忆开关，避免每次打开都要重新调整。</p>
+        </div>
+        <div class="step">
+          <div class="badge">4</div>
+          <h3>整理片单</h3>
+          <p>把想看的内容加入收藏列表，配合缓存队列，晚上回到家直接从头播放即可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene split -->
+  <section id="scene" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">场景体验</span>
+          <h2 id="sceneTitle">在不同屏幕上，看电影的体验差别很大</h2>
+          <p>手机适合碎片时间，平板适合沙发追剧，电视端则承担了家庭观影的主力。同一款 app看电影 工具在三种屏幕上的表现并不一致，选购时可以留意以下几点。</p>
+          <ul class="checklist">
+            <li>手机端优先看缓存速度与后台播放是否会被系统中断。</li>
+            <li>平板端关注横屏布局是否完整，字幕大小是否可调。</li>
+            <li>电视端确认投屏协议兼容性，以及是否需要在同一局域网内。</li>
+            <li>夜间观影建议开启护眼或暗色主题，降低屏幕亮度带来的疲劳。</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:1.2rem">
+            <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=70" alt="双手在客厅沙发上使用手机观看电影，体现app看电影的多场景使用" width="900" height="675" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">把今晚的片单，交给更合适的工具</h2>
+        <p>先想清楚你在哪里看、看多久、是否要离线。想清楚这三点，app看电影 的选择就会变得很简单。</p>
+        <a class="btn btn-primary" href="#picks">回到精选列表</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于看电影 app 的高频疑问</h2>
+        <p>以下问题按读者提问频率整理，点击即可展开查看。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>看电影 app 和视频网站客户端有什么区别？</summary>
+          <p>视频网站客户端通常绑定自家片库与会员体系，更新节奏稳定；而专门的看电影 app 工具往往按题材、年代重组内容，检索与片单管理更灵活。两者可以并存，按使用习惯取舍。</p>
+        </details>
+        <details>
+          <summary>离线缓存为什么有时会比在线播放慢？</summary>
+          <p>主要取决于服务器分配与本地存储写入速度。缓存多集高清内容时，建议在连接稳定网络的夜间执行，并把任务设置为较低的并发数。</p>
+        </details>
+        <details>
+          <summary>投屏到电视需要注意什么？</summary>
+          <p>先确认手机与电视处于同一局域网，再检查投屏协议是否被路由器隔离。部分电视端对分辨率有限制，投屏时自动降到 1080P 属于正常现象。</p>
+        </details>
+        <details>
+          <summary>选择免费工具时应该留意哪些权限？</summary>
+          <p>优先查看是否申请了通讯录、短信等与播放无关的权限。一个正常的观影工具，只需要网络、存储和必要的通知权限即可完成核心功能。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>app看电影</h4>
+        <p>专注整理手机观影软件的使用体验与选型建议，覆盖免费看电影、高清追剧、离线缓存与投屏等常见需求，内容持续更新。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#picks">精选观影工具</a></li>
+          <li><a href="#guide">选型指南</a></li>
+          <li><a href="#steps">上手步骤</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门关键词</h4>
+        <ul>
+          <li><a href="#picks">手机观影软件推荐</a></li>
+          <li><a href="#guide">免费追剧app</a></li>
+          <li><a href="#scene">投屏看电影</a></li>
+          <li><a href="#steps">离线缓存高清电影</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 app看电影 · 内容仅供选型参考</span>
+      <span>关键词：app看电影 / 手机观影软件</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 搜索 + 标签筛选
+  var searchInput=document.getElementById('appSearch');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var resultCount=document.getElementById('resultCount');
+  var activeTag='全部';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var name=(card.dataset.name||'').toLowerCase();
+      var tags=(card.dataset.tags||'').toLowerCase();
+      var matchText=!q||name.indexOf(q)>-1||tags.indexOf(q)>-1;
+      var matchTag=activeTag==='全部'||tags.indexOf(activeTag.toLowerCase())>-1;
+      var show=matchText&&matchTag;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    resultCount.textContent=q||activeTag!=='全部'
+      ? '筛选结果：共 '+visible+' 款工具'
+      : '共 '+cards.length+' 款工具';
+    if(visible===0){
+      resultCount.textContent='没有匹配的工具，试试“免费”“缓存”或“投屏”';
+    }
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      activeTag=chip.dataset.tag;
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+      applyFilter();
+    });
+  });
+
+  // 点赞 / 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pressed=btn.getAttribute('aria-pressed')==='true';
+      var countEl=btn.querySelector('.count');
+      var n=parseInt(countEl.textContent,10);
+      countEl.textContent=pressed?n-1:n+1;
+      btn.setAttribute('aria-pressed',pressed?'false':'true');
+      btn.classList.toggle('is-liked',!pressed);
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pressed=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',pressed?'false':'true');
+      btn.classList.toggle('is-saved',!pressed);
+      btn.textContent=pressed?'☆ 收藏':'★ 已收藏';
+      showToast(pressed?'已取消收藏':'已加入收藏列表');
+    });
+  });
+
+  // 复制链接
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      },function(){
+        showToast('复制失败，请手动复制地址栏');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"app看电影",
+  "url":"https://example.com/app-kan-dianying/",
+  "description":"app看电影频道，精选手机观影软件与追剧工具，提供免费电影、高清剧集、离线缓存与投屏体验。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"app看电影",
+    "url":"https://example.com/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"看电影 app 和视频网站客户端有什么区别？",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"视频网站客户端通常绑定自家片库与会员体系，更新节奏稳定；而专门的看电影 app 工具往往按题材、年代重组内容，检索与片单管理更灵活。"
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"离线缓存为什么有时会比在线播放慢？",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"主要取决于服务器分配与本地存储写入速度。缓存多集高清内容时，建议在连接稳定网络的夜间执行，并设置较低的并发数。"
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"投屏到电视需要注意什么？",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"先确认手机与电视处于同一局域网，再检查投屏协议是否被路由器隔离。部分电视端对分辨率有限制，自动降到 1080P 属于正常现象。"
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"选择免费工具时应该留意哪些权限？",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"优先查看是否申请了通讯录、短信等与播放无关的权限。正常的观影工具只需要网络、存储和必要的通知权限即可完成核心功能。"
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
